@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRA-Readiness-Checkliste | Sondermaschinenbauer</title>
+<meta name="description" content="Kostenlose CRA-Readiness-Checkliste fuer Sondermaschinenbauer. In 5 Minuten wissen, wo Ihr Unternehmen bei der EU Cyber Resilience Act Compliance steht.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue-900: #0f2744;
+    --blue-700: #1a3a5c;
+    --blue-500: #2c5282;
+    --blue-100: #e8f0f8;
+    --red-600: #c1121f;
+    --red-500: #e63946;
+    --orange-500: #e65100;
+    --gray-900: #1a1a2e;
+    --gray-600: #4a5568;
+    --gray-400: #a0aec0;
+    --gray-100: #f7fafc;
+    --white: #ffffff;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--gray-900);
+    background: var(--white);
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    color: var(--white);
+    padding: 80px 24px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: #7eb8f7; }
+  .hero .subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    max-width: 580px;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+  .hero .metrics {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .hero .metric {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero .metric::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #7eb8f7;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Pain points */
+  .pain-points {
+    background: var(--gray-100);
+    padding: 64px 24px;
+  }
+  .section-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .pain-points h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 24px;
+  }
+  .pain-list { list-style: none; }
+  .pain-list li {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: var(--white);
+    border-left: 4px solid var(--red-500);
+    border-radius: 0 6px 6px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--gray-900);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  /* Checklist preview */
+  .checklist-preview {
+    padding: 64px 24px;
+    background: var(--white);
+  }
+  .checklist-preview h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .checklist-preview .sub {
+    font-size: 15px;
+    color: var(--gray-600);
+    margin-bottom: 28px;
+  }
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .section-card {
+    background: var(--blue-100);
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #c8dff0;
+  }
+  .section-card .num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-500);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .section-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-900);
+    margin-bottom: 10px;
+  }
+  .section-card .count {
+    font-size: 12px;
+    color: var(--blue-500);
+    font-weight: 600;
+  }
+
+  /* ICP / Who is this for */
+  .who-section {
+    background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-900) 100%);
+    padding: 64px 24px;
+    color: var(--white);
+  }
+  .who-section .sub {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+  }
+  .who-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .icp-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 24px;
+  }
+  .icp-item label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .icp-item span {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: var(--white);
+    padding: 80px 24px;
+  }
+  .cta-box {
+    background: linear-gradient(160deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    border-radius: 12px;
+    padding: 56px 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cta-box h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .cta-box > p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .cta-form { position: relative; }
+  .cta-form .form-row {
+    display: flex;
+    gap: 10px;
+    max-width: 440px;
+    margin: 0 auto 12px;
+  }
+  .cta-form input[type="email"] {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    font-size: 15px;
+    font-family: var(--font);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-form input[type="email"]::placeholder { color: rgba(255,255,255,0.45); }
+  .cta-form input[type="email"]:focus { border-color: rgba(255,255,255,0.5); }
+  .cta-form button {
+    padding: 14px 24px;
+    background: var(--red-500);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .cta-form button:hover { background: var(--red-600); transform: translateY(-1px); }
+  .cta-form button:active { transform: translateY(0); }
+  .cta-form .privacy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+  .cta-form .privacy a { color: rgba(255,255,255,0.7); }
+  #form-success {
+    display: none;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-top: 16px;
+  }
+  #form-success.show { display: block; }
+  #form-success h3 { font-size: 18px; margin-bottom: 6px; }
+  #form-success p { font-size: 14px; color: rgba(255,255,255,0.8); }
+  #form-success a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 20px;
+    background: var(--white);
+    color: var(--blue-900);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  #form-success a:hover { background: #f0f0f0; }
+
+  /* Social proof */
+  .proof-section {
+    background: var(--gray-100);
+    padding: 56px 24px;
+  }
+  .proof-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .proof-item {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    border: 1px solid #e8eef5;
+  }
+  .proof-item .icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .proof-item h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-900);
+    margin-bottom: 6px;
+  }
+  .proof-item p {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+
+  /* About footer */
+  .about-footer {
+    background: var(--gray-900);
+    color: rgba(255,255,255,0.5);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .about-footer strong { color: rgba(255,255,255,0.8); }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .hero { padding: 60px 20px 80px; }
+    .cta-form .form-row { flex-direction: column; }
+    .cta-box { padding: 40px 24px; }
+    .hero .metrics { gap: 16px; }
+    .icp-card { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge">Kostenloses Tool</div>
+    <h1>CRA-konform in 30 Tagen —<br><span>ohne Chaos</span></h1>
+    <p class="subtitle">Die CRA-Readiness-Checkliste fuer Sondermaschinenbauer. In 5 Minuten wissen, wo Ihr Unternehmen bei der EU Cyber Resilience Act Compliance steht.</p>
+    <div class="metrics">
+      <span class="metric">5 Kern-Gebiete strukturiert</span>
+      <span class="metric">25 Fragen, direkt umsetzbar</span>
+      <span class="metric">PDF sofort downloadbar</span>
+    </div>
+  </div>
+</section>
+
+<!-- Pain points -->
+<section class="pain-points">
+  <div class="section-inner">
+    <h2>Kommt Ihnen das bekannt vor?</h2>
+    <ul class="pain-list">
+      <li>SBOM-Pflicht ab September 2026 — und Sie wissen noch nicht, was in Ihren Maschinen steckt</li>
+      <li>30–150 Maschinenvarianten, aber kein System, das den Ueberblick behält</li>
+      <li>Ihr Team programmiert SPS — nicht Compliance-Dokumentation</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Checklist preview -->
+<section class="checklist-preview">
+  <div class="section-inner">
+    <h2>Das erwartet Sie in der Checkliste</h2>
+    <p class="sub">5 thematische Bereiche, jeweils mit konkreten Ja/Nein-Fragen.</p>
+    <div class="section-grid">
+      <div class="section-card">
+        <div class="num">Bereich 1</div>
+        <h3>SBOM — Software Bill of Materials</h3>
+        <div class="count">5 Fragen</div>
+      </div>
+      <div class="section-card">
+        <div class="num">Bereich 2</div>
+        <h3>Vulnerability Management</h3>
+        <div class="count">5 Fragen</div>
+      </div>
+      <div class="section-card">
+        <div class="num">Bereich 3</div>
+        <h3>Sicherheits-Patch-Prozess</h3>
+        <div class="count">5 Fragen</div>
+      </div>
+      <div class="section-card">
+        <div class="num">Bereich 4</div>
+        <h3>CE-Konformitaetsdokumentation</h3>
+        <div class="count">5 Fragen</div>
+      </div>
+      <div class="section-card">
+        <div class="num">Bereich 5</div>
+        <h3>Lieferketten-Management</h3>
+        <div class="count">5 Fragen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Who is this for -->
+<section class="who-section">
+  <div class="section-inner">
+    <div class="sub">Zielgruppe</div>
+    <h2>Exakt fuer Ihre Situation gemacht</h2>
+    <div class="icp-card">
+      <div class="icp-item">
+        <label>Profil</label>
+        <span>Technischer Leiter</span>
+      </div>
+      <div class="icp-item">
+        <label>Alter</label>
+        <span>40–55 Jahre</span>
+      </div>
+      <div class="icp-item">
+        <label>Unternehmensgroesse</label>
+        <span>30–150 Mitarbeiter</span>
+      </div>
+      <div class="icp-item">
+        <label>Umgebung</label>
+        <span>CODESYS-basiert</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social proof -->
+<section class="proof-section">
+  <div class="section-inner">
+    <h2>Warum diese Checkliste?</h2>
+    <div class="proof-grid">
+      <div class="proof-item">
+        <span class="icon">&#128640;</span>
+        <h3>Branchenspezifisch</h3>
+        <p>Nicht generisch — exakt zugeschnitten auf Sondermaschinenbauer mit CODESYS-Umgebung</p>
+      </div>
+      <div class="proof-item">
+        <span class="icon">&#9989;</span>
+        <h3>Sofort umsetzbar</h3>
+        <p>Direkt anwendbare Schritte, kein Juristendeutsch. Ausgefuellt in 5 Minuten.</p>
+      </div>
+      <div class="proof-item">
+        <span class="icon">&#128276;</span>
+        <h3>Keine Kostenfalle</h3>
+        <p>Keine Kreditkarte, kein Sales-Call. Wirklich kostenlos — 100% gratis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Jetzt CRA-Readiness-Checkliste sichern</h2>
+    <p>PDF-Download sofort nach Eingabe Ihrer E-Mail-Adresse.</p>
+    <div class="cta-form">
+      <form id="download-form" action="/submit" method="post">
+        <div class="form-row">
+          <input type="email" name="email" placeholder="Ihre E-Mail-Adresse" required autocomplete="email">
+          <button type="submit">Checkliste holen &#8594;</button>
+        </div>
+        <p class="privacy">Kein Spam. Keine Weitergabe. <a href="#">Abmelden</a> jederzeit moeglich.</p>
+      </form>
+      <div id="form-success">
+        <h3>Checkliste ist bereit!</h3>
+        <p>Ihr Download startet automatisch. Viel Erfolg bei der CRA-Readiness!</p>
+        <a id="download-link" href="/download" download>CRA-Readiness-Checkliste.pdf herunterladen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="about-footer">
+  <div class="section-inner" style="max-width:760px;">
+    <p>Erstellt von Ingenieuren, die SPS und CRA verstehen.<br>
+    <strong>Endurance Bytes UG</strong> — CRA-Compliance fuer den deutschen Sondermaschinenbau einfach gemacht.</p>
+    <p style="margin-top:12px;">Impressum: Endurance Bytes UG (haftungsbeschraenkt) | Verantwortlich: CEO Karen</p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var form = document.getElementById('download-form');
+  var success = document.getElementById('form-success');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email = form.querySelector('input[name=email]').value;
+    var btn = form.querySelector('button');
+    btn.textContent = 'Wird gesendet...';
+    btn.disabled = true;
+
+    fetch('/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, source: 'landing-page' })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      form.style.display = 'none';
+      success.classList.add('show');
+      var dlLink = document.getElementById('download-link');
+      if (data.submission_id) {
+        dlLink.href = '/download?id=' + encodeURIComponent(data.submission_id);
+      }
+      // Trigger auto-download
+      setTimeout(function() { dlLink.click(); }, 300);
+    })
+    .catch(function(err) {
+      btn.textContent = 'Checkliste holen \u2192';
+      btn.disabled = false;
+      alert('Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
